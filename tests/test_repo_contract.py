@@ -14,7 +14,10 @@ def test_policy_document_matches_the_code_constants():
 
 
 def test_release_workflow_uses_federated_credentials():
-    workflow = (ROOT / ".github" / "workflows" / "deploy-solution.yml").read_text(encoding="utf-8")
+    workflow_path = ROOT / ".github" / "workflows" / "deploy-solution.yml"
+    if not workflow_path.is_file():
+        workflow_path = ROOT / "ci" / "workflows" / "deploy-solution.yml"
+    workflow = workflow_path.read_text(encoding="utf-8")
     assert "id-token: write" in workflow
     assert "password-secret" not in workflow
     assert "client-secret" not in workflow
